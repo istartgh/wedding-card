@@ -16,6 +16,7 @@ Everything runs from a single Docker container. No cloud accounts, no monthly fe
 ## What Your Guests Get
 
 - **Invitation** — Couple and family introductions, date and venue, and bank transfer info for congratulatory gifts
+- **Wedding Album** — A pre-wedding photo album at `/gallery`. The site opens on a choice screen, so guests pick between the invitation and the album. Drop photos into `frontend/src/assets/gallery/` and they are picked up at build time — see the [gallery notes](frontend/src/assets/gallery/README.md)
 - **Directions** — Venue map with Kakao Map, Naver Map, T Map, and Google Maps links, plus subway, bus, parking, and charter bus guidance
 - **Guestbook** — Congratulatory messages guests can edit or delete with their own password, with an option to leave secret messages only you two can read
 - **Match Card Game** — A photo-matching mini-game using your wedding photos, with an arcade-style leaderboard, unlockable achievements, and a Hall of Fame

@@ -31,5 +31,18 @@ export function useWeddingDate() {
     }),
   );
 
-  return { date, day, time };
+  // Locale-independent `2027.01.01` for the more typographic entry designs.
+  const numeric = computed(() => {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      timeZone: 'Asia/Shanghai',
+    }).formatToParts(WEDDING_DATETIME);
+    const part = (type: string) =>
+      parts.find((item) => item.type === type)?.value ?? '';
+    return `${part('year')}.${part('month')}.${part('day')}`;
+  });
+
+  return { date, day, time, numeric };
 }

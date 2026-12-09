@@ -4,8 +4,8 @@
 
     <DemoRibbon v-if="DEMO_MODE" />
 
-    <!-- Top-right buttons -->
-    <div class="fixed top-3 right-3 z-50 flex gap-1.5">
+    <!-- Top-right buttons (hidden on the entry page: it is a cover, not a page) -->
+    <div v-show="!isEntry" class="fixed top-3 right-3 z-50 flex gap-1.5">
       <button
         class="w-9 h-9 rounded-full bg-wood-dark/50 backdrop-blur flex items-center justify-center text-parchment/80 hover:text-parchment cursor-pointer transition-colors"
         :aria-label="t('app.share')"
@@ -45,8 +45,13 @@
 
     <main
       v-show="!hideUI"
-      class="relative z-10 pb-20"
-      style="padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px))"
+      class="relative z-10"
+      :class="isEntry ? '' : 'pb-20'"
+      :style="
+        isEntry
+          ? undefined
+          : { paddingBottom: 'calc(5rem + env(safe-area-inset-bottom, 0px))' }
+      "
     >
       <router-view v-slot="{ Component }">
         <Transition name="page" mode="out-in">
@@ -56,7 +61,7 @@
     </main>
 
     <nav
-      v-show="!hideUI"
+      v-show="!hideUI && !isEntry"
       :aria-label="t('nav.menu')"
       class="fixed bottom-0 w-full z-50"
       style="padding-bottom: env(safe-area-inset-bottom, 0px)"
@@ -90,7 +95,11 @@
       </div>
     </nav>
 
-    <PrivacyNotice v-show="!hideUI" />
+    <!-- PrivacyNotice renders a fragment (button + teleport), so the
+         visibility toggle lives on a wrapper instead of the component. -->
+    <div v-show="!hideUI && !isEntry">
+      <PrivacyNotice />
+    </div>
 
     <!-- Share copy toast -->
     <Teleport to="body">
@@ -217,9 +226,13 @@ onUnmounted(() => {
 });
 
 const navItems = [
-  { path: '/', icon: '🏠', key: 'nav.home' },
+  { path: '/invitation', icon: '🏠', key: 'nav.home' },
+  { path: '/gallery', icon: '📸', key: 'nav.gallery' },
   { path: '/map', icon: '🗺️', key: 'nav.map' },
 ];
+
+// The entry page is a fork, so it gets no chrome of its own.
+const isEntry = computed(() => route.path === '/');
 
 function isActive(path: string): boolean {
   return route.path === path;

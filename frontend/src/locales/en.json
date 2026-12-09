@@ -5,7 +5,8 @@
     "map": "Map",
     "guestbook": "Guestbook",
     "game": "Game",
-    "photo": "Photos"
+    "photo": "Photos",
+    "gallery": "Album"
   },
   "common": {
     "confirm": "OK",
@@ -34,6 +35,12 @@
     "hofAllAchieved": "You unlocked every achievement!",
     "hofLeaveName": "Leave your name in the Hall of Fame",
     "hofAnonymous": "Record anonymously"
+  },
+  "entry": {
+    "prompt": "Choose your path",
+    "invitation": "Open invitation",
+    "gallery": "Wedding album",
+    "tagline": "Together with our families, we invite you to celebrate"
   },
   "notFound": {
     "message": "This page could not be found",
@@ -78,6 +85,15 @@
       "kakao": "KakaoMap",
       "naver": "Naver Map"
     }
+  },
+  "gallery": {
+    "title": "Wedding Album",
+    "subtitle": "Our story, one frame at a time",
+    "count": "{n} photos",
+    "emptyTitle": "The album is still empty",
+    "emptyHint": "Drop photos into src/assets/gallery/ and they will show up here",
+    "openAria": "Open photo {n}",
+    "hint": "Tap a photo to enlarge — swipe to browse"
   },
   "guestbook": {
     "title": "Guestbook",

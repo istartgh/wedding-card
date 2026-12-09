@@ -24,18 +24,18 @@ describe('locale catalogs', () => {
 
 describe('detectLocale', () => {
   afterEach(() => {
-    localStorage.clear();
+    window.localStorage.clear();
     vi.unstubAllGlobals();
   });
 
   it('prefers a saved valid locale', () => {
-    localStorage.setItem('wedding-locale', 'en');
+    window.localStorage.setItem('wedding-locale', 'en');
     vi.stubGlobal('navigator', { language: 'ko-KR' });
     expect(detectLocale()).toBe('en');
   });
 
   it('ignores a saved unknown locale', () => {
-    localStorage.setItem('wedding-locale', 'xx');
+    window.localStorage.setItem('wedding-locale', 'xx');
     vi.stubGlobal('navigator', { language: 'ko-KR' });
     expect(detectLocale()).toBe('ko');
   });
@@ -45,8 +45,8 @@ describe('detectLocale', () => {
     expect(detectLocale()).toBe('en');
   });
 
-  it('falls back to Korean for other languages', () => {
+  it('falls back to Chinese for other languages', () => {
     vi.stubGlobal('navigator', { language: 'ja' });
-    expect(detectLocale()).toBe('ko');
+    expect(detectLocale()).toBe('zh');
   });
 });

@@ -5,7 +5,8 @@
     "map": "地图",
     "guestbook": "留言簿",
     "game": "游戏",
-    "photo": "相册"
+    "photo": "相册",
+    "gallery": "婚纱照"
   },
   "common": {
     "confirm": "确定",
@@ -34,6 +35,12 @@
     "hofAllAchieved": "已完成全部挑战！",
     "hofLeaveName": "请在名人堂留下你的名字",
     "hofAnonymous": "匿名记录"
+  },
+  "entry": {
+    "prompt": "请选择入口",
+    "invitation": "进入请柬",
+    "gallery": "婚纱照相册",
+    "tagline": "诚挚邀请您见证我们的婚礼"
   },
   "notFound": {
     "message": "找不到该页面",
@@ -78,6 +85,15 @@
       "kakao": "Kakao 地图",
       "naver": "Naver 地图"
     }
+  },
+  "gallery": {
+    "title": "婚纱照",
+    "subtitle": "我们的故事，一帧一帧",
+    "count": "共 {n} 张",
+    "emptyTitle": "相册还是空的",
+    "emptyHint": "把照片放进 src/assets/gallery/ 就会自动出现在这里",
+    "openAria": "查看第 {n} 张照片",
+    "hint": "点击照片可以看大图，左右滑动切换"
   },
   "guestbook": {
     "title": "留言簿",

@@ -73,15 +73,19 @@ Technical documentation for developing and building the wedding invitation websi
 │   └── src/
 │       ├── main.ts
 │       ├── App.vue            # Root layout with Phaser background + bottom nav
-│       ├── router/index.ts    # Vue Router (/, /guestbook, /game, /map, /photo)
+│       ├── router/index.ts    # Vue Router (/, /invitation, /gallery, /map)
 │       ├── services/api.ts    # Typed fetch wrappers for all API endpoints
 │       ├── config/wedding.ts  # All wedding details (names, venue, dates, etc.)
+│       ├── config/entry.ts    # Landing page style (ENTRY_STYLE)
 │       ├── types/             # TypeScript type definitions
 │       ├── lib/
 │       │   └── store.ts       # Reactive persistent store
 │       ├── composables/       # Vue composables (useHearts, useAchievements, useTheme)
 │       ├── game/              # Phaser scene (BackgroundScene)
 │       ├── views/
+│       │   ├── EntryView.vue          # Landing fork: switches between entry styles
+│       │   ├── entry/                 # Entry styles (stardew, minimal, traditional, cinematic)
+│       │   ├── GalleryView.vue        # Wedding photo album (auto-discovers assets)
 │       │   ├── HomeView.vue           # Main invitation page
 │       │   ├── GuestbookView.vue      # Bulletin board
 │       │   ├── GameView.vue           # Card game + photo gallery lightbox
@@ -135,6 +139,26 @@ The `make build` command:
 3. Compiles the Go binary with `web/dist/` embedded via `//go:embed` and version injected via ldflags
 
 The result is a single `wedding-server` binary that serves both the API and the SPA.
+
+## Landing Page Styles
+
+`/` is a fork between the invitation (`/invitation`) and the photo album
+(`/gallery`). It has four interchangeable designs in `frontend/src/views/entry/`:
+
+| Style | Look |
+|-------|------|
+| `stardew` | Wooden signpost, pixel-art couple, matches the invitation |
+| `minimal` | Off-white paper, large serif names, text links |
+| `traditional` | Deep red + gold frame, 囍, framed buttons |
+| `cinematic` | Full-bleed wedding photo, dark scrim, bottom-aligned type |
+
+Set the live one in `frontend/src/config/entry.ts` (`ENTRY_STYLE`). To preview
+without editing code, append `?v=<style>` to the URL, e.g.
+`http://localhost:4173/?v=traditional`.
+
+Images for the album — and the cinematic cover — live in
+`frontend/src/assets/gallery/` and are discovered at build time; see the README
+in that folder.
 
 ## Environment Variables
 

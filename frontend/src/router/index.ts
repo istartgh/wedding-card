@@ -2,7 +2,17 @@ import { createRouter, createWebHistory } from 'vue-router';
 import HomeView from '../views/HomeView.vue';
 
 const routes = [
-  { path: '/', name: 'home', component: HomeView },
+  {
+    path: '/',
+    name: 'entry',
+    component: () => import('../views/EntryView.vue'),
+  },
+  { path: '/invitation', name: 'invitation', component: HomeView },
+  {
+    path: '/gallery',
+    name: 'gallery',
+    component: () => import('../views/GalleryView.vue'),
+  },
   { path: '/map', name: 'map', component: () => import('../views/MapView.vue') },
   {
     path: '/:pathMatch(.*)*',
